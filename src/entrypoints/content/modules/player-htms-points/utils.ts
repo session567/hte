@@ -37,9 +37,12 @@ export const calcHTMSPoints = (age: PlayerAge, skills: PlayerSkills): HTMSPoints
       potential += HTMS_POINTS_PER_WEEK[i] * WEEKS_PER_SEASON
     }
   } else if (age.years in HTMS_POINTS_PER_WEEK) {
-    potential -= HTMS_POINTS_PER_WEEK[age.years] * (age.days / DAYS_PER_WEEK)
+    // The published offsets charge a year at the rate of the age it ends at, so the days past this birthday read the
+    // next row and the whole years before it start at this one. The table ends at 45, whose last days keep its rate.
+    const nextRate = HTMS_POINTS_PER_WEEK[age.years + 1] ?? HTMS_POINTS_PER_WEEK[age.years]
+    potential -= nextRate * (age.days / DAYS_PER_WEEK)
 
-    for (let i = age.years - 1; i >= HTMS_TARGET_AGE_YEARS; i--) {
+    for (let i = age.years; i > HTMS_TARGET_AGE_YEARS; i--) {
       potential -= HTMS_POINTS_PER_WEEK[i] * WEEKS_PER_SEASON
     }
   } else {
