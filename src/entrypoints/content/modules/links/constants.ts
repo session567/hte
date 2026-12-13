@@ -22,6 +22,16 @@ export const ENTERPRISE_CONSTRUCTION_ONLINE: Link = {
   url: 'https://nrgjack.altervista.org/tools/eco',
 }
 
+export const HTEVO_LEAGUE: Link = {
+  name: 'HTEVo',
+  url: 'https://htevo.org/series/{seriesId}',
+}
+
+export const HTEVO_TEAM: Link = {
+  name: 'HTEVo',
+  url: 'https://htevo.org/team/{teamId}',
+}
+
 export const HATTID_LEAGUE: Link = {
   name: 'Hattid',
   url: 'https://hattid.com/leagueUnit/{seriesId}',
@@ -63,7 +73,7 @@ export const SCOUTRICK: Link = {
 }
 
 export const linkMap = new Map<Page, LinkData>([
-  [pages.club, { links: [HATTID_TEAM], getReplacements: () => ({ teamId: getPageTeamId() }) }],
+  [pages.club, { links: [HATTID_TEAM, HTEVO_TEAM], getReplacements: () => ({ teamId: getPageTeamId() }) }],
   [pages.matchList.senior.own, { links: [DHTH] }],
   [
     pages.playerDetail.senior.own,
@@ -78,7 +88,10 @@ export const linkMap = new Map<Page, LinkData>([
     },
   ],
   [pages.playerList.senior.own, { links: [HATTRICK_PORTAL_TRACKER, HATTRICK_CYCLE_PLANNER] }],
-  [pages.series, { links: [HATTID_LEAGUE, HT_SCORE], getReplacements: () => ({ seriesId: getPageSeriesId() }) }],
+  [
+    pages.series,
+    { links: [HATTID_LEAGUE, HT_SCORE, HTEVO_LEAGUE], getReplacements: () => ({ seriesId: getPageSeriesId() }) },
+  ],
   [pages.stadium, { links: [ENTERPRISE_CONSTRUCTION_ONLINE] }],
   [pages.playerDetail.youth.own, { links: [SCOUTRICK, HATTRICK_YOUTHCLUB] }],
   [pages.playerList.youth.own, { links: [SCOUTRICK, HATTRICK_YOUTHCLUB] }],
